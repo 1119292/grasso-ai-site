@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node scripts/check.mjs",
+    "test:dist": "CHECK_DIST=1 node scripts/check.mjs"
   },
   "devDependencies": {
     "vite": "^6.3.5"
