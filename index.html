@@ -262,13 +262,30 @@
 }
     </script>
     <link rel="stylesheet" href="/src/styles.css">
+    <style id="header-brand-size">
+      .site-header .header-inner{height:auto;min-height:88px;padding-block:12px;gap:24px}
+      .site-header .brand{gap:14px;flex-shrink:0;white-space:nowrap}
+      .site-header .brand img{width:56px;height:56px;object-fit:contain}
+      .site-header .brand strong{font-size:31px}
+      .site-header .brand em{font-size:14px;margin-top:6px}
+      @media(max-width:1160px) and (min-width:1001px){.site-header .brand strong{font-size:27px}.site-header .brand em{font-size:12px}}
+      @media(max-width:760px){
+        :root{scroll-padding-top:80px}
+        .site-header .header-inner{min-height:76px;padding-block:10px;gap:12px}
+        .site-header .brand{gap:10px}
+        .site-header .brand img{width:46px;height:46px}
+        .site-header .brand strong{font-size:27px}
+        .site-header .brand em{font-size:13px;letter-spacing:.28em;margin-top:5px}
+      }
+      @media(min-width:761px){:root{scroll-padding-top:96px}}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="top">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
-          <img src="/icon.png" width="44" height="44" alt="" />
+          <img src="/icon.png" width="56" height="56" alt="" />
           <span>
             <strong>Grasso AI</strong>
             <em>Solutions</em>
@@ -810,5 +827,6 @@
     </noscript>
     <script type="module" src="/src/main.js"></script>
       <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"))}</script>
+    <script src="https://grasso-front-desk.onrender.com/widget.js" data-client="grasso" defer></script>
   </body>
 </html>
