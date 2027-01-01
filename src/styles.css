@@ -498,8 +498,22 @@ h2 {
 
 .section,
 .stats,
-#hero {
-  scroll-margin-top: calc(var(--header) + 12px);
+#hero,
+.service-card,
+.partner-card,
+#local-launch-pack,
+#local-visibility-bundle,
+#ai-front-desk,
+#reputation-autopilot,
+#partner-plan,
+#partner-plus,
+#enterprise {
+  scroll-margin-top: calc(var(--header) + 36px);
+}
+.anchor-alias {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--header) + 36px);
 }
 .section {
   padding: 72px 0;
