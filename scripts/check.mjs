@@ -1,0 +1,126 @@
+// Site checks for the live studio site (adapted from GPT's cinematic-2027 scripts/check.mjs).
+// Run: npm test   and, after npm run build:  npm run test:dist
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const sourceFiles = ["index.html", "src/main.js", "src/demos.js", "src/light.js", "src/orbit.js", "src/styles.css"];
+
+// Claims and names that must never appear.
+const banned = [
+  [/\bquantum\b/i, "quantum claim"],
+  [/\bopenai\b/i, "OpenAI mention"],
+  [/\bchatgpt\b/i, "ChatGPT mention"],
+  [/\bgrok\b/i, "Grok mention"],
+  [/\bxai\b/i, "xAI mention"],
+  [/\belon\b/i, "vendor founder mention"],
+  [/checked by a human/i, "human-review claim"],
+  [/human quality check/i, "human-review claim"],
+  [/reviewed by a person/i, "human-review claim"],
+  [/built by ai\.\s*checked by/i, "old human-review heading"],
+  [/reputation autopilot/i, "old product name (use AI Review Autopilot)"],
+  [/social media content pack/i, "scrapped service"],
+  [/employee procedure guide/i, "scrapped service"],
+  [/website faq chatbot/i, "scrapped service"],
+  [/\bsingularity\b/i, "scrapped item"],
+  [/\bsurge\b/i, "scrapped item"],
+  [/most popular/i, "unsubstantiated popularity claim"],
+  [/\btestimonials?\b/i, "testimonial"],
+  [/watch it work live/i, "implies a live AI demo"],
+  [/yesterday:.{0,40}today:/i, "unmeasured before/after timing claim"],
+  [/human:\s*\d/i, "unmeasured human vs AI counter"],
+  [/147 Fordway/i, "street address (site shows city only)"],
+];
+
+let failed = false;
+const fail = (msg) => { console.error("FAIL: " + msg); failed = true; };
+
+function walk(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...walk(p));
+    else if (/\.(html|js|css|md|txt|xml|webmanifest)$/.test(name)) out.push(p);
+  }
+  return out;
+}
+
+const distMode = process.env.CHECK_DIST === "1";
+const files = distMode ? walk("dist") : sourceFiles;
+for (const file of files) {
+  if (!existsSync(file)) { fail("missing file " + file); continue; }
+  const text = readFileSync(file, "utf8");
+  for (const [pattern, why] of banned) {
+    if (pattern.test(text)) fail(why + " (" + pattern + ") in " + file);
+  }
+}
+
+const htmlPath = distMode ? "dist/index.html" : "index.html";
+const html = existsSync(htmlPath) ? readFileSync(htmlPath, "utf8") : "";
+
+const required = [
+  "Delivered by AI, quality-checked before delivery.",
+  "AI Review Autopilot",
+  "Fixed price. No contracts.",
+  "14 days of free fixes.",
+  "Not tax advice; review with your tax professional.",
+  "We help you find and prepare; we don't guarantee awards or arrange loans.",
+  'rel="canonical" href="https://grassoaisolutions.com/"',
+  'property="og:image" content="https://grassoaisolutions.com/og.jpg"',
+  "application/ld+json",
+  '"LocalBusiness"',
+  'rel="manifest"',
+  "apple-mobile-web-app-capable",
+  'serviceWorker.register("/sw.js")',
+  "grasso-front-desk.onrender.com/widget.js",
+  'id="header-brand-size"',
+  "Derry, NH",
+];
+for (const needle of required) {
+  if (!html.includes(needle)) fail("missing required copy, SEO or feature: " + needle);
+}
+
+// Approved prices that must stay on the page.
+for (const price of ["$79", "$129", "$99", "$179", "$349", "Cybersecurity checkup", "Expense &amp; deduction organizer", "Grants &amp; funding finder", "AI &amp; office automation", "$499/month", "$1,499 setup + $1,199/month", "$2,500/month", "30% off their first 3 months"]) {
+  if (!html.includes(price)) fail("missing approved offer or price: " + price);
+}
+
+// Coming Soon cards must not be buyable: only a waitlist link.
+for (const id of ["ai-front-desk", "reputation-autopilot"]) {
+  const start = html.indexOf('id="' + id + '"');
+  if (start < 0) { fail("missing Coming soon card " + id); continue; }
+  const end = html.indexOf("</article>", start);
+  const card = html.slice(start, end);
+  if (!/Join the waitlist/.test(card)) fail(id + " has no waitlist link");
+  if (/btn-primary|Start a project|Buy|Order now|Checkout/i.test(card)) fail(id + " looks buyable");
+  const links = [...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  if (links.some((h) => !/^mailto:grassoaisolutions@gmail\.com\?subject=Waitlist/.test(h))) fail(id + " has a non-waitlist link: " + links.join(", "));
+}
+
+// Office automation is custom quote only: no price on its card.
+{
+  const start = html.indexOf('id="offer-inbox"');
+  const end = html.indexOf("</article>", start);
+  if (start < 0) fail("missing AI & office automation card");
+  else if (/\$\d/.test(html.slice(start, end))) fail("AI & office automation shows a price; it is custom quote only");
+}
+
+if (/grasso-ai-solutions\.onrender\.com/.test(html)) fail("old onrender.com site URL present (domain is grassoaisolutions.com)");
+
+if (distMode) {
+  for (const file of [
+    "dist/robots.txt",
+    "dist/sitemap.xml",
+    "dist/google11fe7e00367b55f7.html",
+    "dist/b95229aad303186ecdb7783fd65e09b1.txt",
+    "dist/manifest.webmanifest",
+    "dist/sw.js",
+    "dist/icon-192.png",
+    "dist/icon-512.png",
+    "dist/index.html",
+  ]) {
+    if (!existsSync(file)) fail("missing build file " + file);
+  }
+}
+
+if (failed) process.exit(1);
+console.log(distMode ? "dist check passed" : "check passed");
