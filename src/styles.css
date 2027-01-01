@@ -521,7 +521,8 @@ h2 {
 .price-grid,
 .custom-grid,
 .steps,
-.service-grid {
+.service-grid,
+.partner-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
@@ -532,11 +533,13 @@ h2 {
 .price-card,
 .custom-grid .glass-card,
 .steps li,
-.service-card {
+.service-card,
+.partner-card {
   padding: 22px;
 }
 .price-card,
-.service-card {
+.service-card,
+.partner-card {
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -831,6 +834,7 @@ h2 {
   .price-grid,
   .service-grid,
   .custom-grid,
+  .partner-grid,
   .steps,
   .stats,
   .about-grid,
@@ -898,4 +902,57 @@ h2 {
   box-shadow:
     0 0 32px rgba(0, 229, 255, 0.18),
     inset 0 0 24px rgba(139, 92, 246, 0.12);
+}
+
+.offer-notes {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.offer-notes li {
+  margin: 4px 0;
+}
+
+.coming-soon-card {
+  opacity: 0.92;
+}
+.coming-soon-badge {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 64, 251, 0.55);
+  color: #f6d7ff;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.price-tag-soon {
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.coming-soon-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.founding-offer {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  background: rgba(0, 229, 255, 0.08);
+  color: var(--text);
+  font-weight: 600;
+}
+.partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.partner-fineprint {
+  max-width: 46rem;
 }
