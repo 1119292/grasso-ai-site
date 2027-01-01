@@ -275,14 +275,3 @@ export function setupDemos() {
     });
   });
 }
-
-export async function playHeroDraft() {
-  const draft = document.getElementById("hero-draft");
-  const status = document.getElementById("hero-status");
-  if (!draft || !status) return;
-  const text = REVIEWS.praise.draft;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  status.textContent = reduced ? "Sample draft ready for review" : "Drafting a sample reply…";
-  await typeText(draft, text, reduced);
-  status.textContent = "Sample draft ready. A client would review this before publishing.";
-}
