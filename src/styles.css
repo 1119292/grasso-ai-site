@@ -28,7 +28,7 @@
 }
 
 *{box-sizing:border-box}
-:root{--cyan:#68e6ff;--line:#ffffff21;--muted:#b3bbce;--pad:clamp(20px,6vw,116px);color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:80px}
+:root{--cyan:#68e6ff;--line:#ffffff21;--muted:#b3bbce;--pad:clamp(20px,6vw,116px);color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:168px}
 body{margin:0;background:#04060c;color:#f6f8ff;font:16px/1.6 Inter,sans-serif}
 .wrap{width:min(calc(100% - var(--pad)*2),1500px);margin:auto}
 a{color:inherit;text-decoration:none}
@@ -43,17 +43,18 @@ button{border:0;background:none}
 .site-header{position:sticky;top:0;z-index:10;background:#030409ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .header-inner,.brand,.site-nav,.actions,.controls,.controls a,.btn,.nav-cta,.footer-inner,.service-top,.demo-toolbar,.filters,.demo-tabs{display:flex;align-items:center}
 .header-inner,.controls,.footer-inner,.service-top,.demo-toolbar{justify-content:space-between}
-.header-inner{height:80px}
-.brand{gap:11px;line-height:1}
-.brand strong{font-size:21px;letter-spacing:-.05em}
-.brand em{display:block;font:600 10px Inter;letter-spacing:.34em;text-transform:uppercase;margin-top:5px}
+.header-inner{height:auto;min-height:156px;padding-block:14px;gap:28px}
+.brand{gap:18px;line-height:1;flex-shrink:0;white-space:nowrap}
+.brand img{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 0 18px #68e6ff55)}
+.brand strong{font-size:56px;letter-spacing:-.05em;font-weight:700}
+.brand em{display:block;font:600 20px Inter;letter-spacing:.34em;text-transform:uppercase;margin-top:8px}
 .site-nav{gap:clamp(19px,2.5vw,46px);font-size:14px;color:#d3daed}
 .nav-toggle{display:none}
 .nav-cta,.ghost,#motion{border:1px solid #ffffff45;border-radius:50px;background:#0c112066;color:white}
 .nav-cta{padding:9px 20px;gap:12px;border-color:#84cfff99;font-weight:600}
 .nav-cta span,.controls span{color:var(--cyan);font-size:19px}
 .site-nav a:hover,.controls a:hover,.text-link:hover{color:var(--cyan)}
-.hero{background:#000;isolation:isolate;position:relative;overflow:hidden;min-height:clamp(630px,calc(97svh - 80px),64vw);display:grid;padding:54px 0 100px}
+.hero{background:#000;isolation:isolate;position:relative;overflow:hidden;min-height:clamp(630px,calc(97svh - 156px),64vw);display:grid;padding:54px 0 100px}
 .art{position:absolute;z-index:-2;right:-3%;top:0;width:96%;aspect-ratio:1672/941;mask-image:linear-gradient(black 75%,transparent)}
 .art img,.art canvas{width:100%;height:100%;position:absolute;inset:0}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 15% 60%,#101c394a,transparent 49%),linear-gradient(0deg,#04060c,transparent 24%)}
@@ -138,10 +139,12 @@ select,textarea{display:block;border:1px solid #ffffff40;width:100%;padding:14px
 .actions .btn{padding:13px 17px;font-size:14px}
 }
 @media(max-width:760px){
-:root{scroll-padding-top:65px}
-.header-inner{height:65px}
-.brand img{width:38px;height:auto}
-.brand strong{font-size:19px}
+:root{scroll-padding-top:112px}
+.header-inner{height:auto;min-height:104px;padding-block:10px;gap:12px}
+.brand{gap:12px}
+.brand img{width:80px;height:80px}
+.brand strong{font-size:32px}
+.brand em{font-size:14px;letter-spacing:.28em;margin-top:6px}
 .hero{padding:67vw 0 46px;min-height:0}
 .hero-copy{width:100%}
 .art{width:154%;right:-6%;mask-image:linear-gradient(black 53%,transparent 81%)}
@@ -202,4 +205,5 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:14px}
 .coming-soon-note{padding-bottom:20px}
 @media(max-width:1000px){.partner-grid{grid-template-columns:1fr}.tier-art{float:right;margin:0 0 12px 12px}}
 @media(max-width:760px){.soon-grid{grid-template-columns:1fr}.partner-actions .btn{width:100%}.tier-art{width:50px}}
-@media(min-width:1001px) and (max-width:1160px){.site-nav{gap:16px;font-size:13px}}
+@media(min-width:1001px) and (max-width:1160px){.site-nav{gap:16px;font-size:13px}.brand img{width:112px;height:112px}.brand strong{font-size:44px}.brand em{font-size:16px}}
+@media(min-width:761px) and (max-width:1000px){.header-inner{min-height:140px}.brand img{width:112px;height:112px}.brand strong{font-size:46px}.brand em{font-size:17px}}

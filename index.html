@@ -263,21 +263,31 @@
     </script>
     <link rel="stylesheet" href="/src/styles.css">
     <style id="header-brand-size">
-      .site-header .header-inner{height:auto;min-height:88px;padding-block:12px;gap:24px}
-      .site-header .brand{gap:14px;flex-shrink:0;white-space:nowrap}
-      .site-header .brand img{width:56px;height:56px;object-fit:contain}
-      .site-header .brand strong{font-size:31px}
-      .site-header .brand em{font-size:14px;margin-top:6px}
-      @media(max-width:1160px) and (min-width:1001px){.site-header .brand strong{font-size:27px}.site-header .brand em{font-size:12px}}
-      @media(max-width:760px){
-        :root{scroll-padding-top:80px}
-        .site-header .header-inner{min-height:76px;padding-block:10px;gap:12px}
-        .site-header .brand{gap:10px}
-        .site-header .brand img{width:46px;height:46px}
-        .site-header .brand strong{font-size:27px}
-        .site-header .brand em{font-size:13px;letter-spacing:.28em;margin-top:5px}
+      .site-header .header-inner{height:auto;min-height:156px;padding-block:14px;gap:28px}
+      .site-header .brand{gap:18px;flex-shrink:0;white-space:nowrap}
+      .site-header .brand img{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 0 18px #68e6ff55)}
+      .site-header .brand strong{font-size:56px;font-weight:700}
+      .site-header .brand em{font-size:20px;margin-top:8px}
+      @media(max-width:1160px) and (min-width:1001px){
+        .site-header .brand img{width:112px;height:112px}
+        .site-header .brand strong{font-size:44px}
+        .site-header .brand em{font-size:16px}
       }
-      @media(min-width:761px){:root{scroll-padding-top:96px}}
+      @media(max-width:1000px) and (min-width:761px){
+        .site-header .header-inner{min-height:140px}
+        .site-header .brand img{width:112px;height:112px}
+        .site-header .brand strong{font-size:46px}
+        .site-header .brand em{font-size:17px}
+      }
+      @media(max-width:760px){
+        :root{scroll-padding-top:112px}
+        .site-header .header-inner{min-height:104px;padding-block:10px;gap:12px}
+        .site-header .brand{gap:12px}
+        .site-header .brand img{width:80px;height:80px}
+        .site-header .brand strong{font-size:32px}
+        .site-header .brand em{font-size:14px;letter-spacing:.28em;margin-top:6px}
+      }
+      @media(min-width:761px){:root{scroll-padding-top:168px}}
     </style>
   </head>
   <body>
@@ -285,7 +295,7 @@
     <header class="site-header" id="top">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
-          <img src="/icon.png" width="56" height="56" alt="" />
+          <img src="/icon.png" width="128" height="128" alt="" />
           <span>
             <strong>Grasso AI</strong>
             <em>Solutions</em>
