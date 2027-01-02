@@ -219,3 +219,11 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:14px}
 @media(max-width:760px){.soon-grid{grid-template-columns:1fr}.partner-actions .btn{width:100%}.tier-art{width:50px}}
 @media(min-width:1001px) and (max-width:1439px){.brand strong{letter-spacing:.16em}}
 @media(min-width:1001px) and (max-width:1160px){.site-nav{gap:16px;font-size:13px}.brand img{width:80px;height:80px}.brand strong{font-size:clamp(28px,4.1vw,52px);letter-spacing:.12em}}
+
+.service-card a.service-detail,.custom-grid a.service-detail {
+  color:#d6e7ff; font-size:15px; text-decoration:underline;
+  text-decoration-color:#6cd9ff88; text-underline-offset:4px;
+}
+.custom-grid a.service-detail {margin-top:auto}
+.custom-grid a.service-detail + a {margin-top:0}
+a.service-detail:hover {text-decoration-color:currentColor}

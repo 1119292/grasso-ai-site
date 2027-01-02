@@ -3,7 +3,12 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const sourceFiles = ["index.html", "src/main.js", "src/demos.js", "src/light.js", "src/orbit.js", "src/styles.css"];
+const pages = {
+  "website-audit": ["$129", "audit-home.jpg", "audit-card.jpg"],
+  "google-business-profile": ["$179", "Fictional example"],
+  "small-business-web-design": ["$900", "$99", "$349"],
+};
+const sourceFiles = ["src/service.css", ...Object.keys(pages).map(slug => slug + "/index.html"), "index.html", "src/main.js", "src/demos.js", "src/light.js", "src/orbit.js", "src/styles.css"];
 
 // Claims and names that must never appear.
 const banned = [
@@ -106,9 +111,30 @@ for (const id of ["ai-front-desk", "reputation-autopilot"]) {
   else if (/\$\d/.test(html.slice(start, end))) fail("AI & office automation shows a price; it is custom quote only");
 }
 
+const map = readFileSync(distMode ? "dist/sitemap.xml" : "public/sitemap.xml", "utf8");
+const territory = "New Hampshire, Maine and Vermont";
+if (!html.split("</head>")[0].includes(territory) || !html.split("</head>")[1]?.includes(territory))
+  fail("missing homepage service area");
+const documents = [html];
+for (const [slug, required] of Object.entries(pages)) {
+  const path = join(distMode ? "dist" : ".", slug, "index.html");
+  if (!existsSync(path)) { fail("missing " + path); continue; }
+  const page = readFileSync(path, "utf8");
+  documents.push(page);
+  const url = "https://grassoaisolutions.com/" + slug + "/";
+  if (!map.includes("<loc>" + url + "</loc>") || !html.includes('href="/' + slug + '/"'))
+    fail("missing sitemap entry or homepage link for " + slug);
+  for (const needle of [...required, territory, "Derry, NH", 'rel="canonical" href="' + url + '"', "mailto:grassoaisolutions@gmail.com?subject="])
+    if (!page.includes(needle)) fail(path + " missing " + needle);
+  if ((page.match(/<h1\b/g) || []).length !== 1) fail(path + " needs one main heading");
+  const schema = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  try { JSON.parse(schema?.[1]); } catch { fail(path + " missing or invalid structured data"); }
+}
+if (/Southern (NH|New Hampshire)/i.test(documents.join(" "))) fail("obsolete service area");
+
 // No security guarantees: no one can honestly promise protection from hackers.
 {
-  const text = html.replace(/<[^>]+>/g, " ");
+  const text = documents.join(" ").replace(/<[^>]+>/g, " ");
   const bad = /(guarantee[ds]?|100%|fully|completely|totally)\s+(safe|secure|hack-?proof|protected)|(secure|safe|security|hack-?proof)[^.]{0,40}guarantee|unhackable|hack-?proof/i;
   const m = text.match(bad);
   if (m) fail("security guarantee wording is not allowed: " + m[0].trim());

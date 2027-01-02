@@ -73,7 +73,7 @@ cards.forEach((card,i)=>{
   const name=card.querySelector("h3").textContent;
   const price=card.querySelector(".price-tag")?.textContent || "Custom quote";
   select.add(new Option(name+" · "+price));
-  const link=card.querySelector("a");
+  const link=card.querySelector('a[href^="mailto:"]');
   link.href="#contact";
   link.addEventListener("click",()=>{
     chooseService(i+1);

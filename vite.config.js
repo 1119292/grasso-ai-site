@@ -10,6 +10,9 @@ export default defineConfig({
     port: 4173,
   },
   build: {
+    rollupOptions: {
+      input: ["index.html", "website-audit/index.html", "google-business-profile/index.html", "small-business-web-design/index.html"],
+    },
     assetsInlineLimit: 0,
   },
 });
