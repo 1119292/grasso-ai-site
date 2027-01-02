@@ -106,6 +106,14 @@ for (const id of ["ai-front-desk", "reputation-autopilot"]) {
   else if (/\$\d/.test(html.slice(start, end))) fail("AI & office automation shows a price; it is custom quote only");
 }
 
+// No security guarantees: no one can honestly promise protection from hackers.
+{
+  const text = html.replace(/<[^>]+>/g, " ");
+  const bad = /(guarantee[ds]?|100%|fully|completely|totally)\s+(safe|secure|hack-?proof|protected)|(secure|safe|security|hack-?proof)[^.]{0,40}guarantee|unhackable|hack-?proof/i;
+  const m = text.match(bad);
+  if (m) fail("security guarantee wording is not allowed: " + m[0].trim());
+}
+
 if (/grasso-ai-solutions\.onrender\.com/.test(html)) fail("old onrender.com site URL present (domain is grassoaisolutions.com)");
 
 if (distMode) {
