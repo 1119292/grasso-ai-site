@@ -141,11 +141,31 @@ if (/Southern (NH|New Hampshire)/i.test(documents.join(" "))) fail("obsolete ser
 }
 
 // No ranking or AI-mention promises: we can't control Google or AI answers.
+// Scans visible text, JSON-LD, meta content, alt/title/aria-label text on every page.
+// Only exact approved disclaimer sentences are exempt (no blanket negation pass).
 {
-  const text = documents.join(" ").replace(/<[^>]+>/g, " ");
-  const bad = /guarantee[ds]?[^.]{0,40}(rank|first page|page one|top (of|spot|results)|#1|number one|AI (answers?|overviews?) (will )?(mention|cite))|(rank|first page|page one|#1|number one)[^.]{0,40}guarantee|(we will|we'll|you will|you'll) (rank|get to|be) (#1|number one|on (the )?(first page|page one)|at the top)/i;
-  const m = text.match(bad);
-  if (m) fail("ranking or AI-mention promise is not allowed: " + m[0].trim());
+  const approvedDisclaimers = [
+    "We don't guarantee rankings.",
+    "We can't promise AI answers will mention you.",
+    "We don't promise rankings or that AI answers will mention you.",
+  ];
+  const norm = (t) => t.replace(/[\u2018\u2019\u201B\u2032]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/&#39;|&apos;|&rsquo;|&lsquo;/gi, "'").replace(/&amp;/gi, "&").replace(/&[a-z#0-9]+;/gi, " ");
+  const attrs = (h) => [...h.matchAll(/\b(?:content|alt|title|aria-label)\s*=\s*("([^"]*)"|'([^']*)')/gi)].map((m) => m[2] ?? m[3]).join(" . ");
+  let text = norm(documents.map((h) => h.replace(/<[^>]+>/g, " ") + " . " + attrs(h)).join(" . ")).replace(/\s+/g, " ");
+  for (const d of approvedDisclaimers) text = text.split(d).join(" . ");
+  const promise = [
+    /guarantee[ds]?\b[^.!?]{0,60}\b(rank|ranking|first page|page one|top (of|spot|results)|#\s?1|number one|mention|cite|recommend)/i,
+    /(\brank|\branking|\bfirst page|\bpage one|#\s?1|\bnumber one)[^.!?]{0,40}guarantee/i,
+    /(#\s?1|number one|no\.\s?1)\s+(on|in)\s+(google|search|maps|bing)/i,
+    /(\bnumber one|#\s?1|\btop)\s+(spot|ranking|position|result)s?\b/i,
+    /\b(first page|page one|top) of (google|search|bing)/i,
+    /\b(we will|we'll|you will|you'll|will)\s+(rank|get you to|put you (at|on)|be)\s+(#\s?1|number one|first|on (the )?(first page|page one)|at the top)/i,
+    /\b(ai|chatgpt|gemini|google)[^.!?]{0,30}\b(answers?|overviews?|assistants?|tools?|search)?\s*(will|are going to)\s+(mention|cite|recommend|name|feature|list)\b/i,
+  ];
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const hit = promise.find((re) => re.test(sentence));
+    if (hit) fail("ranking or AI-mention promise is not allowed: " + sentence.trim().slice(0, 140));
+  }
 }
 
 if (/grasso-ai-solutions\.onrender\.com/.test(html)) fail("old onrender.com site URL present (domain is grassoaisolutions.com)");
