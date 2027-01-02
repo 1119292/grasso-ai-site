@@ -140,6 +140,14 @@ if (/Southern (NH|New Hampshire)/i.test(documents.join(" "))) fail("obsolete ser
   if (m) fail("security guarantee wording is not allowed: " + m[0].trim());
 }
 
+// No ranking or AI-mention promises: we can't control Google or AI answers.
+{
+  const text = documents.join(" ").replace(/<[^>]+>/g, " ");
+  const bad = /guarantee[ds]?[^.]{0,40}(rank|first page|page one|top (of|spot|results)|#1|number one|AI (answers?|overviews?) (will )?(mention|cite))|(rank|first page|page one|#1|number one)[^.]{0,40}guarantee|(we will|we'll|you will|you'll) (rank|get to|be) (#1|number one|on (the )?(first page|page one)|at the top)/i;
+  const m = text.match(bad);
+  if (m) fail("ranking or AI-mention promise is not allowed: " + m[0].trim());
+}
+
 if (/grasso-ai-solutions\.onrender\.com/.test(html)) fail("old onrender.com site URL present (domain is grassoaisolutions.com)");
 
 if (distMode) {
