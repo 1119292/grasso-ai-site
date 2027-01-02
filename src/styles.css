@@ -100,6 +100,12 @@ h3{font-size:clamp(21px,1.8vw,31px);line-height:1.2;letter-spacing:-.036em}
 .service-card a,.text-link,.contact-panel p a,.site-footer a{color:var(--cyan);margin-top:auto;padding:0;overflow-wrap:anywhere}
 .bundle-card{background:linear-gradient(135deg,#0e2841,#1d1235)}
 .custom-head{margin-top:72px}
+.custom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#website-build{grid-column:1/-1}
+#website-build p{margin:0}
+#website-build p+p{margin-top:8px}
+#website-build p a{color:var(--cyan);text-decoration:underline}
+.website-prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;color:var(--cyan);font-size:21px}
 #demos,#contact{background:radial-gradient(ellipse at 80% 10%,#29155766,transparent 55%),radial-gradient(ellipse at 0 100%,#065f863b,transparent 55%)}
 .demo-shell,.contact-panel{margin-top:36px;background:#080d19cf}
 .demo-tabs{margin-top:0}
