@@ -54,7 +54,8 @@ function chooseService(index) {
   document.querySelector("#scope").hidden = !card;
   if (card) {
     const price = card.querySelector(".price-tag");
-    document.querySelector("#quote").textContent = price ? price.textContent + " fixed price" : "Quoted to fit your project";
+    const suffix = card.classList.contains("service-card") ? " fixed price" : "";
+    document.querySelector("#quote").textContent = price ? price.textContent + suffix : "Quoted to fit your project";
     document.querySelector("#deliverable").textContent = [...card.querySelectorAll("h3 ~ p")].map(p=>p.textContent.trim()).join(" ");
   }
   turn(index);
@@ -62,7 +63,9 @@ function chooseService(index) {
 }
 function updateDraft() {
   const subject = encodeURIComponent(select.value);
-  const body = encodeURIComponent("Hi Evan,\n\nI'm interested in " + select.value + ".\n" +
+  const body = encodeURIComponent(select.selectedIndex > cards.length
+    ? "Please cancel my Website Care Plan.\n" + brief.value.trim()
+    : "Hi Evan,\n\nI'm interested in " + select.value + ".\n" +
     brief.value.trim() + "\n\nCould you confirm pricing and timing?");
   draft.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
 }
@@ -76,6 +79,8 @@ cards.forEach((card,i)=>{
     chooseService(i+1);
   });
 });
+select.add(new Option("Cancel Website Care Plan"));
+document.querySelector("#cancel-care").addEventListener("click",()=>chooseService(cards.length+1));
 document.querySelectorAll(".demo-next").forEach(link=>{
   const card = document.getElementById(link.dataset.offer).closest("article");
   const price = card.querySelector(".price-tag")?.textContent || "Custom quote";

@@ -58,6 +58,8 @@ const htmlPath = distMode ? "dist/index.html" : "index.html";
 const html = existsSync(htmlPath) ? readFileSync(htmlPath, "utf8") : "";
 
 const required = [
+  "$900",
+  "$99/month",
   "Delivered by AI, quality-checked before delivery.",
   "AI Review Autopilot",
   "Fixed price. No contracts.",
